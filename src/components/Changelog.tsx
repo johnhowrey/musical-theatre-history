@@ -10,6 +10,16 @@ type Entry = {
 const ENTRIES: Entry[] = [
   {
     date: '2026-07-18',
+    title: 'Grid & List views — the site is now a full database',
+    items: [
+      <>Three ways to browse the shows now: <b>Map · Grid · List</b> — toggled from the header. The map is one view; the same catalogue also sorts and filters as a poster grid or a dense editorial table.</>,
+      <><b>Filters</b> shared across Grid & List: title/creator search, era, decade, type (musical / revival / etc), award (Best Musical / Pulitzer / any Tony), and a "running now" toggle.</>,
+      <><b>Sort</b> by year, title, longest running, or most Tony wins. All filter + sort state lives in the URL, so a filtered view is shareable and back/forward works.</>,
+      <>Shows without a poster get a deliberately typographic <i>type poster</i> in their primary creator's line color, so the grid always reads as one system.</>,
+    ],
+  },
+  {
+    date: '2026-07-18',
     title: 'Show pages redesigned',
     items: [
       <>Clicking a station now opens a <b>full-page immersive view</b> instead of a narrow side panel — with a big edge-to-edge production photo, oversized display serif title, and a two-column editorial layout.</>,
