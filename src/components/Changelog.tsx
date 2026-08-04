@@ -9,6 +9,15 @@ type Entry = {
 
 const ENTRIES: Entry[] = [
   {
+    date: '2026-07-18',
+    title: 'Show pages redesigned',
+    items: [
+      <>Clicking a station now opens a <b>full-page immersive view</b> instead of a narrow side panel — with a big edge-to-edge production photo, oversized display serif title, and a two-column editorial layout.</>,
+      <>New sections powered by the enriched broadway-data: <b>trivia &amp; excerpts</b> as pull quotes, <b>original cast</b>, <b>notable cast</b>, <b>song list</b>, <b>themes</b>, full <b>Tony Awards breakdown</b> (won vs nominated by category), and <b>production history</b>.</>,
+      <>Prev/next stepping along each creator's line moved into a sidebar. Press <b>Esc</b> or "← Back to map" to return.</>,
+    ],
+  },
+  {
     date: '2026-07-17',
     title: 'Michael Arden',
     items: [

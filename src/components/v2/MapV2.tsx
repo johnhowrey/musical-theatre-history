@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import type { ReactZoomPanPinchRef } from 'react-zoom-pan-pinch';
 import { PEOPLE, SHOWS, mapShows, creatorLineColors, getCreatorColor } from '../../data';
-import { ShowPanel, CreatorPanel, FlagNote } from './panels';
+import { CreatorPanel, FlagNote } from './panels';
+import { ShowPage } from './ShowPage';
+import './show-page.css';
 import type { ShowNav, FlagTarget } from './panels';
 import './v2-panels.css';
 import { creatorTeams } from '../../data/creatorTeams';
@@ -1217,9 +1219,11 @@ export default function MapV2() {
         </div>
       )}
 
-      {sel && <div className="v2-backdrop" onClick={close} />}
+      {/* Show detail is a full-page overlay (not a right-slide panel). Creator
+         detail stays as a panel because it's list-driven. */}
+      {sel?.type === 'creator' && <div className="v2-backdrop" onClick={close} />}
       {sel?.type === 'show' && selShow && (
-        <ShowPanel title={selShow.title} onClose={close} onCreatorClick={openCreator} onNavShow={openShow} navs={navs}
+        <ShowPage title={selShow.title} onClose={close} onCreatorClick={openCreator} onNavShow={openShow} navs={navs}
           onFlag={flagMode ? () => setFlagTarget({ kind: 'show-info', context: { id: selShow.id, title: selShow.title } }) : undefined} />
       )}
       {sel?.type === 'creator' && (
