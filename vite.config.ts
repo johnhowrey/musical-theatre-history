@@ -55,4 +55,28 @@ export default defineConfig({
     },
   },
   assetsInclude: ["**/*.svg"],
+  build: {
+    // Broadway data is ~15MB of JSON; put it in its own chunk so the initial
+    // React bundle stays small and only pulls the DB when a show opens or
+    // a Grid/List view mounts.
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('@johnhowrey/broadway-data')) return 'broadway-data';
+          if (id.includes('node_modules/react-zoom-pan-pinch')) return 'zoom';
+          return undefined;
+        },
+      },
+    },
+    chunkSizeWarningLimit: 1000,
+    // Don't `<link rel="modulepreload">` the broadway-data chunk on initial
+    // page load — it's only needed when a user opens a show / grid / list.
+    // Vite's default preloads every direct dependency; we opt out for the
+    // heavyweights so initial paint on /map isn't blocked on 5MB gzip.
+    modulePreload: {
+      resolveDependencies(_url: string, deps: string[]) {
+        return deps.filter((d) => !d.includes('broadway-data'));
+      },
+    },
+  },
 });

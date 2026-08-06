@@ -1,19 +1,52 @@
-import BroadwayMap from './components/BroadwayMap';
-import MapV2 from './components/v2/MapV2';
+import { lazy, Suspense } from 'react';
 import Shell from './components/Shell';
-import Changelog from './components/Changelog';
+import NotFound from './components/NotFound';
 
-// /          — Shell wrapping the current view. Shell reads pathname to pick.
-// /grid      — Shell in grid-view mode.
-// /list      — Shell in list-view mode.
-// /v1        — original v1 map, kept as backup.
-// /v2        — raw v2 map (no shell); iOS WKWebView uses this.
-// /changelog — user-facing history of what's shipped.
+// Route-level code splitting: the map (Shell) is the primary entry point and
+// stays in the initial bundle; secondary routes load on demand.
+const MapV2 = lazy(() => import('./components/v2/MapV2'));
+const BroadwayMap = lazy(() => import('./components/BroadwayMap'));
+const Changelog = lazy(() => import('./components/Changelog'));
+
+function Fallback() {
+  return (
+    <div style={{
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: '#FAF6E8',
+      color: 'rgba(26,26,26,0.5)',
+      fontSize: 14,
+      letterSpacing: '0.14em',
+      textTransform: 'uppercase',
+      fontFamily: "'ff-tisa-sans-web-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    }}>Loading…</div>
+  );
+}
+
+// Route table. Shell handles the three main views (/, /grid, /list) plus the
+// canonical /show/:id per-show URLs (which social scrapers hit via
+// api/show-page.ts serving proper meta tags; Shell then opens the ShowPage
+// overlay on hydration).
 export default function App() {
   const path = typeof window !== 'undefined' ? window.location.pathname : '/';
-  if (path === '/v2' || path.startsWith('/v2/')) return <MapV2 />;
-  if (path === '/v1' || path.startsWith('/v1/')) return <BroadwayMap />;
-  if (path === '/changelog' || path.startsWith('/changelog/')) return <Changelog />;
-  // Shell handles /, /grid, /list itself.
-  return <Shell />;
+
+  // Legacy / iOS-shell / static routes first (all lazy).
+  if (path === '/v2' || path.startsWith('/v2/'))
+    return <Suspense fallback={<Fallback />}><MapV2 /></Suspense>;
+  if (path === '/v1' || path.startsWith('/v1/'))
+    return <Suspense fallback={<Fallback />}><BroadwayMap /></Suspense>;
+  if (path === '/changelog' || path.startsWith('/changelog/'))
+    return <Suspense fallback={<Fallback />}><Changelog /></Suspense>;
+
+  // Everything the Shell owns: home, grid, list, and canonical show URLs.
+  if (
+    path === '/' ||
+    path === '/grid' || path.startsWith('/grid/') ||
+    path === '/list' || path.startsWith('/list/') ||
+    path.startsWith('/show/')
+  ) return <Shell />;
+
+  return <NotFound />;
 }

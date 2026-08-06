@@ -10,6 +10,20 @@ type Entry = {
 const ENTRIES: Entry[] = [
   {
     date: '2026-07-18',
+    title: 'Pre-launch polish',
+    items: [
+      <>Every show now has its own canonical URL — <b>/show/{'{id}'}</b> — served with per-show <b>title, description, og:image, canonical URL, and JSON-LD</b> so links preview properly on iMessage / Slack / Twitter / Facebook, and Google can index each show individually.</>,
+      <>Live <b>sitemap.xml</b> lists every show + top-level view; <b>robots.txt</b> points crawlers at it.</>,
+      <><b>Initial page weight cut ~97%.</b> The 16MB broadway-data catalogue is now a lazy chunk that loads on demand (opening a show, browsing Grid/List). First paint is ~148KB gzipped, down from 5.5MB.</>,
+      <><b>Error boundary</b> catches runtime errors so a crash shows a graceful fallback instead of a blank white screen.</>,
+      <><b>404 page</b> for unknown URLs with links back to Map / Grid / List.</>,
+      <>Favicon, apple-touch-icon, theme-color, default social preview image. Fonts preloaded from <code>&lt;head&gt;</code> instead of blocking CSS parsing.</>,
+      <>Header search now covers the <b>full 900+ show database</b>, not just the ~450 shows physically on the map.</>,
+      <>Security headers added at the edge (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy).</>,
+    ],
+  },
+  {
+    date: '2026-07-18',
     title: 'Grid & List views — the site is now a full database',
     items: [
       <>Three ways to browse the shows now: <b>Map · Grid · List</b> — toggled from the header. The map is one view; the same catalogue also sorts and filters as a poster grid or a dense editorial table.</>,

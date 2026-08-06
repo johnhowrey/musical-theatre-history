@@ -1,8 +1,7 @@
 /* ShowPage — full-page immersive show detail view.
    Editorial Vignelli meets Playbill meets Criterion Channel.
-   Display serif: Fraunces (Google Fonts). Body: ff-tisa-sans-web-pro. */
-
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,50;9..144,700,50;9..144,900,50&display=swap');
+   Display serif: Fraunces. Body: ff-tisa-sans-web-pro.
+   (Fraunces is preloaded from index.html — don't import here.) */
 
 .sp-root {
   --sp-ink: #1A1A1A;

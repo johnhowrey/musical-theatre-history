@@ -4,6 +4,7 @@ import type { ReactZoomPanPinchRef } from 'react-zoom-pan-pinch';
 import { PEOPLE, SHOWS, mapShows, creatorLineColors, getCreatorColor } from '../../data';
 import { CreatorPanel, FlagNote } from './panels';
 import { ShowPage } from './ShowPage';
+import { openShow as navOpenShow, openCreator as navOpenCreator, closeOverlay } from '../../nav';
 import './show-page.css';
 import type { ShowNav, FlagTarget } from './panels';
 import './v2-panels.css';
@@ -1112,10 +1113,11 @@ export default function MapV2() {
   const navTo = useCallback((next: Sel) => {
     setSel(next);
     if (typeof window === 'undefined') return;
-    const base = window.location.pathname;
-    const url = next?.type === 'show' ? `${base}?show=${encodeURIComponent(next.id)}`
-      : next?.type === 'creator' ? `${base}?creator=${encodeURIComponent(next.name)}` : base;
-    if (url !== window.location.pathname + window.location.search) window.history.pushState(null, '', url);
+    // Route through shared helpers so /show/{id} is the canonical URL
+    // (SEO + shareable). See src/nav.ts.
+    if (!next) closeOverlay();
+    else if (next.type === 'show') navOpenShow(next.id);
+    else navOpenCreator(next.name);
   }, []);
   const openShow = useCallback((id: string) => {
     if (spotMode) { const a = anchorById.get(id); setFlagTarget({ kind: 'station', context: { id, title: a?.title }, x: a?.stationX, y: a?.stationY, nearest: a?.title }); return; }
@@ -1143,6 +1145,13 @@ export default function MapV2() {
   useEffect(() => {
     if (!interactive) return;
     const read = () => {
+      // /show/{id} takes precedence over ?show= (both are valid, path is canonical).
+      const path = window.location.pathname;
+      if (path.startsWith('/show/')) {
+        const id = path.slice('/show/'.length).replace(/\/$/, '');
+        setSel(id ? { type: 'show', id } : null);
+        return;
+      }
       const p = new URLSearchParams(window.location.search);
       const s = p.get('show'), c = p.get('creator');
       setSel(s ? { type: 'show', id: s } : c ? { type: 'creator', name: c } : null);

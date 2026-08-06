@@ -133,12 +133,11 @@ export default function MapViewer({
       let pixels: Uint8ClampedArray;
       try {
         pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      } catch (err) {
-        console.error('[map] canvas tainted, cannot sample line colors', err);
+      } catch {
+        // Canvas tainted (cross-origin) — skip color sampling silently.
         return;
       }
       const W = canvas.width;
-      console.log('[map] canvas ready', canvas.width, 'x', canvas.height, 'showGroups:', showGroups.length);
 
       // Build palette as RGB triples
       const palette = Object.values(creatorLineColors).map(hex => ({
@@ -237,7 +236,7 @@ export default function MapViewer({
         rect.setAttribute('fill-opacity', bgOpacity);
         g.insertBefore(rect, g.firstChild);
       }
-      console.log('[map] hover-bg diagnostics:', showDiagnostics);
+      void showDiagnostics; // legacy debug hook, no-op in production
     };
 
     img.onerror = () => {

@@ -3,38 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Musical Theatre History | Interactive Broadway Map</title>
+    <meta name="theme-color" content="#FAF6E8" />
 
-    <meta
-      name="description"
-      content="Explore the history of musical theatre through an interactive map. Discover shows, creators, and connections across 150 years of Broadway."
-    />
-    <meta
-      name="keywords"
-      content="musical theatre, broadway, history, map, interactive, shows, musicals"
-    />
+    <title>Musical Theatre History Database — Broadway shows &amp; the people who made them</title>
+    <meta name="description" content="Browse 900+ Broadway musicals as an interactive subway map, poster grid, or sortable database. Every show connects to its composers, lyricists, directors, and choreographers across 150 years of musical theatre." />
     <meta name="author" content="Musical Theatre History" />
+    <link rel="canonical" href="https://musicaltheatrehistory.com/" />
 
-    <meta property="og:title" content="Musical Theatre History | Interactive Broadway Map" />
-    <meta
-      property="og:description"
-      content="Explore the history of musical theatre through an interactive map."
-    />
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Musical Theatre History Database" />
+    <meta property="og:title" content="Musical Theatre History Database — Broadway shows &amp; the people who made them" />
+    <meta property="og:description" content="Browse 900+ Broadway musicals as an interactive subway map, poster grid, or sortable database." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://musicaltheatrehistory.com/" />
+    <meta property="og:image" content="https://musicaltheatrehistory.com/og-default.png" />
     <meta property="og:locale" content="en_US" />
 
-    <!-- Adobe Fonts (Tisa Sans Pro) -->
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Musical Theatre History Database" />
+    <meta name="twitter:description" content="Browse 900+ Broadway musicals as an interactive subway map, poster grid, or sortable database." />
+    <meta name="twitter:image" content="https://musicaltheatrehistory.com/og-default.png" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts: Adobe (Tisa Sans) + Google (Fraunces display) -->
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://use.typekit.net/uus8fuh.css" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,50;9..144,700,50;9..144,900,50&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,50;9..144,700,50;9..144,900,50&display=swap" />
 
     <style>
-      body {
-        background-color: #000;
-        margin: 0;
-      }
+      html, body { background-color: #FAF6E8; margin: 0; }
+      body { color: #1A1A1A; font-family: 'ff-tisa-sans-web-pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
     </style>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="padding: 60px 24px; max-width: 640px; margin: 0 auto; font-size: 18px; line-height: 1.5;">
+        <h1 style="font-family: Georgia, serif; font-size: 40px; margin: 0 0 20px;">Musical Theatre History Database</h1>
+        <p>This site needs JavaScript to render its interactive Broadway map, grid, and list views. Enable JavaScript to browse 900+ musicals and the people who made them.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

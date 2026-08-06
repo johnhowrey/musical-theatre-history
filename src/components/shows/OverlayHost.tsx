@@ -1,41 +1,11 @@
-// OverlayHost — renders ShowPage / CreatorPanel from URL params (?show, ?creator).
-// Used by Grid and List views so clicking a station/creator opens the same
-// full-page ShowPage / side-panel CreatorPanel the map uses.
-// MapV2 renders its own overlays inline (it also computes prev/next navs from
-// map geometry); this OverlayHost keeps navs empty since grid/list don't have
-// a canonical "next on the line" ordering.
-import { useEffect, useState, useCallback } from 'react';
+// OverlayHost — renders ShowPage / CreatorPanel from URL params.
+// Used by Grid and List views (map view renders its own inline). Reads the
+// selected show from EITHER /show/{id} path (canonical, SEO) OR ?show= query.
+import { useEffect, useState } from 'react';
 import { SHOWS } from '@johnhowrey/broadway-data';
 import { ShowPage } from '../v2/ShowPage';
 import { CreatorPanel } from '../v2/panels';
-import { getCreatorColor } from '../../data';
-
-function readParams() {
-  if (typeof window === 'undefined') return { show: null, creator: null };
-  const p = new URLSearchParams(window.location.search);
-  return { show: p.get('show'), creator: p.get('creator') };
-}
-
-function close() {
-  const p = new URLSearchParams(window.location.search);
-  p.delete('show');
-  p.delete('creator');
-  const qs = p.toString();
-  const url = `${window.location.pathname}${qs ? '?' + qs : ''}`;
-  window.history.pushState(null, '', url);
-  window.dispatchEvent(new PopStateEvent('popstate'));
-}
-
-function nav(kv: Record<string, string | null>) {
-  const p = new URLSearchParams(window.location.search);
-  for (const [k, v] of Object.entries(kv)) {
-    if (v == null) p.delete(k);
-    else p.set(k, v);
-  }
-  const qs = p.toString();
-  window.history.pushState(null, '', `${window.location.pathname}${qs ? '?' + qs : ''}`);
-  window.dispatchEvent(new PopStateEvent('popstate'));
-}
+import { readSelectedShow, readSelectedCreator, openShow, openCreator, closeOverlay } from '../../nav';
 
 const CREDIT_FIELDS = ['composer', 'lyricist', 'bookWriter', 'director', 'choreographer'] as const;
 
@@ -48,41 +18,39 @@ function creatorShowsFor(name: string) {
 }
 
 export function OverlayHost() {
-  const [{ show, creator }, setParams] = useState(readParams);
+  const [selShow, setSelShow] = useState<string | null>(readSelectedShow);
+  const [selCreator, setSelCreator] = useState<string | null>(readSelectedCreator);
   useEffect(() => {
-    const on = () => setParams(readParams());
+    const on = () => {
+      setSelShow(readSelectedShow());
+      setSelCreator(readSelectedCreator());
+    };
     window.addEventListener('popstate', on);
     return () => window.removeEventListener('popstate', on);
   }, []);
 
-  const openShow = useCallback((id: string) => nav({ show: id, creator: null }), []);
-  const openCreator = useCallback((name: string) => nav({ creator: name, show: null }), []);
-
-  if (creator) {
-    const shows = creatorShowsFor(creator);
-    // A dot for known creators; if the name isn't on the palette, CreatorPanel
-    // still renders — just without a colored header.
-    void getCreatorColor(creator);
+  if (selCreator) {
+    const shows = creatorShowsFor(selCreator);
     return (
       <>
-        <div className="v2-backdrop" onClick={close} />
+        <div className="v2-backdrop" onClick={closeOverlay} />
         <CreatorPanel
-          name={creator}
+          name={selCreator}
           shows={shows}
-          onClose={close}
+          onClose={closeOverlay}
           onShowClick={openShow}
         />
       </>
     );
   }
 
-  if (show) {
-    const s = SHOWS.find((x) => x.id === show);
+  if (selShow) {
+    const s = SHOWS.find((x) => x.id === selShow);
     if (!s) return null;
     return (
       <ShowPage
         title={s.title}
-        onClose={close}
+        onClose={closeOverlay}
         onCreatorClick={openCreator}
         onNavShow={openShow}
         navs={[]}

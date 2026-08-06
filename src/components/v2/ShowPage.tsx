@@ -13,6 +13,7 @@ import {
 } from '../../data';
 import type { AffiliateLink } from '../../data';
 import type { ShowNav } from './panels';
+import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 
 function findShow(title: string) {
   let m = SHOWS.find(s => s.title.toLowerCase() === title.toLowerCase());
@@ -108,6 +109,19 @@ export function ShowPage({
   }, [activeCredits]);
 
   const isRunning = sd?.status === 'running' || db?.closingDate === null;
+
+  useDocumentMeta({
+    title: `${db?.title || title}${db?.year ? ` (${db.year})` : ''} — Musical Theatre History Database`,
+    description: synopsis || [
+      db?.composer && `Music by ${db.composer}`,
+      db?.director && `directed by ${db.director}`,
+      db?.theatre && `at ${db.theatre}`,
+      db?.year && `(${db.year})`,
+    ].filter(Boolean).join(', ') || `A Broadway ${db?.type || 'production'}.`,
+    image: thumb || undefined,
+    url: db?.id ? `https://musicaltheatrehistory.com/show/${encodeURIComponent(db.id)}` : undefined,
+    type: 'article',
+  });
 
   return (
     <div className="sp-root" role="dialog" aria-label={`${title} details`}>

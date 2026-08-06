@@ -228,8 +228,7 @@ export async function fetchShowInfo(showName: string): Promise<WikiData | null> 
       thumbnail: (page.thumbnail as { source: string })?.source,
       fullUrl: (page.fullurl as string) || `https://en.wikipedia.org/wiki/${encodeURIComponent(pageTitle)}`,
     };
-  } catch (error) {
-    console.error('Wikipedia fetch error:', error);
+  } catch {
     return null;
   }
 }
